@@ -1,0 +1,128 @@
+.contenedor {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #222;
+}
+
+h1 { text-align: center; }
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.campo label {
+  width: 130px;
+  font-weight: 600;
+}
+
+.campo input {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 200px;
+}
+
+.campo input:disabled {
+  background: #eee;
+  color: #777;
+}
+
+.error { color: #d00; font-size: 0.9rem; }
+.ok::before {
+  content: "✔";
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+button {
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9e9e9e;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #455a64;
+  margin-top: 1rem;
+}
+
+.bienvenida { color: #1565c0; }
+
+.resultado {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.resultado.ganado { color: #2e7d32; }
+.resultado.perdido { color: #d00; }
+
+.historial {
+  margin-top: 0.75rem;
+  padding-left: 1.2rem;
+  color: #555;
+}
+
+/* ---------- Mejoras de interfaz ---------- */
+:host { display: block; min-height: 100vh; background: linear-gradient(135deg, #e3f2fd, #f3e5f5); padding: 1px 0; }
+
+.cabecera { text-align: center; margin-bottom: 1.5rem; }
+.cabecera h1 { margin-bottom: 0.25rem; color: #0d47a1; }
+.cabecera p { margin: 0; color: #555; }
+
+.tarjeta h2 { margin-top: 0; }
+.campo input:focus { outline: none; border-color: #1565c0; box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.2); }
+button:not(:disabled):hover { filter: brightness(1.1); }
+button { transition: filter .15s; }
+
+.barra { height: 8px; background: #e0e0e0; border-radius: 4px; overflow: hidden; margin: 0.5rem 0 1rem; }
+.barra-relleno { height: 100%; background: #1565c0; transition: width .3s; }
+
+.resultado { padding: 0.6rem 1rem; border-radius: 8px; display: block; width: fit-content; }
+.resultado.ganado   { background: #e8f5e9; color: #2e7d32; }
+.resultado.perdido  { background: #ffebee; color: #c62828; }
+.resultado.pasaste  { background: #f3e5f5; color: #6a1b9a; }
+.resultado.caliente { background: #ffebee; color: #d32f2f; }
+.resultado.templado { background: #fff3e0; color: #e65100; }
+.resultado.frio     { background: #e3f2fd; color: #1565c0; }
+
+.historial { list-style: none; padding: 0; }
+.historial li { display: flex; align-items: center; gap: 0.6rem; padding: 0.3rem 0; border-bottom: 1px solid #f0f0f0; }
+.num-intento { color: #999; width: 2rem; }
+.valor { font-weight: 700; width: 2.5rem; }
+.etiqueta { padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+.etiqueta.ganado   { background: #c8e6c9; color: #1b5e20; }
+.etiqueta.pasaste  { background: #e1bee7; color: #4a148c; }
+.etiqueta.caliente { background: #ffcdd2; color: #b71c1c; }
+.etiqueta.templado { background: #ffe0b2; color: #e65100; }
+.etiqueta.frio     { background: #bbdefb; color: #0d47a1; }
+
+@media (max-width: 600px) {
+  .campo label { width: 100%; }
+  .campo input { width: 100%; }
+}

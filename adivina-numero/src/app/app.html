@@ -1,0 +1,92 @@
+<main class="contenedor">
+  <header class="cabecera">
+    <h1>Adivina el número</h1>
+    <p>Configura la partida y trata de adivinar el número secreto</p>
+  </header>
+
+  <!-- ================= EJERCICIO 1: CONFIGURACIÓN ================= -->
+  <section class="tarjeta">
+    <h2>Configuración de la partida</h2>
+
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" [(ngModel)]="nombre" #campoNombre="ngModel"
+             [disabled]="juegoIniciado" placeholder="Tu nombre">
+      <span class="feedback" [hidden]="!(campoNombre.dirty || campoNombre.touched)">
+        <span class="error" *ngIf="!nombreValido">El nombre no puede estar vacío</span>
+        <span class="ok" *ngIf="nombreValido" aria-label="Correcto"></span>
+      </span>
+    </div>
+
+    <div class="campo">
+      <label for="apellido">Apellido</label>
+      <input id="apellido" name="apellido" type="text" [(ngModel)]="apellido" #campoApellido="ngModel"
+             [disabled]="juegoIniciado" placeholder="Tu apellido">
+      <span class="feedback" [hidden]="!(campoApellido.dirty || campoApellido.touched)">
+        <span class="error" *ngIf="!apellidoValido">El apellido no puede estar vacío</span>
+        <span class="ok" *ngIf="apellidoValido" aria-label="Correcto"></span>
+      </span>
+    </div>
+
+    <div class="campo">
+      <label for="rango">Rango máximo</label>
+      <input id="rango" name="rango" type="number" [(ngModel)]="rango" #campoRango="ngModel"
+             [disabled]="juegoIniciado" placeholder="Mínimo {{ rangoMinimo }}">
+      <span class="feedback" [hidden]="!(campoRango.dirty || campoRango.touched)">
+        <span class="error" *ngIf="!rangoValido">{{ mensajeRango }}</span>
+        <span class="ok" *ngIf="rangoValido" aria-label="Correcto"></span>
+      </span>
+    </div>
+
+    <div class="campo">
+      <label for="intentos">Nº de intentos</label>
+      <input id="intentos" name="intentos" type="number" [(ngModel)]="intentos" #campoIntentos="ngModel"
+             [disabled]="juegoIniciado" placeholder="Mínimo 1">
+      <span class="feedback" [hidden]="!(campoIntentos.dirty || campoIntentos.touched)">
+        <span class="error" *ngIf="!intentosValido">{{ mensajeIntentos }}</span>
+        <span class="ok" *ngIf="intentosValido" aria-label="Correcto"></span>
+      </span>
+    </div>
+
+    <button type="button" (click)="recogerDatos()" [disabled]="!formularioValido || juegoIniciado">
+      Recoger Datos
+    </button>
+  </section>
+
+  <!-- ================= EJERCICIO 2: JUEGO ================= -->
+  <section class="tarjeta" *ngIf="juegoIniciado && configuracion">
+    <h2 class="bienvenida">Ongi Etorri {{ configuracion.nombre }} {{ configuracion.apellido }}</h2>
+
+    <p class="info">
+      Adivina un número entre <strong>0</strong> y <strong>{{ configuracion.rango - 1 }}</strong>.
+      Intentos restantes: <strong>{{ intentosRestantes }}</strong> / {{ configuracion.intentos }}
+    </p>
+    <div class="barra"><div class="barra-relleno" [style.width.%]="porcentajeIntentos"></div></div>
+
+    <div class="campo">
+      <label for="numero">Tu número</label>
+      <input id="numero" name="numero" type="number" [(ngModel)]="numeroIntroducido" #campoNumero="ngModel"
+             [disabled]="juegoTerminado" (keyup.enter)="enviar() && campoNumero.reset()">
+      <span class="feedback" [hidden]="!campoNumero.dirty || juegoTerminado">
+        <span class="error" *ngIf="!numeroValido">{{ mensajeNumero }}</span>
+        <span class="ok" *ngIf="numeroValido" aria-label="Correcto"></span>
+      </span>
+    </div>
+
+    <button type="button" (click)="enviar() && campoNumero.reset()" [disabled]="!numeroValido || juegoTerminado">Enviar</button>
+
+    <p class="resultado" *ngIf="mensaje" [ngClass]="claseResultado">
+      {{ mensaje }}
+    </p>
+
+    <ul class="historial" *ngIf="historial.length > 0">
+      <li *ngFor="let intento of historial; let i = index">
+        <span class="num-intento">#{{ i + 1 }}</span>
+        <span class="valor">{{ intento.numero }}</span>
+        <span class="etiqueta" [ngClass]="claseDe(intento.resultado)">{{ intento.resultado }}</span>
+      </li>
+    </ul>
+
+    <button type="button" class="secundario" *ngIf="juegoTerminado" (click)="nuevaPartida()">Nueva partida</button>
+  </section>
+</main>
